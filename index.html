@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kvintesszencia — 5 designminta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0d11; --ink:#efe8d8; --dim:#8d8778; --gold:#d4a24a; --gold2:#f3d28a;
+    --serif:"Cormorant Garamond",Georgia,serif; --caps:"Cinzel",serif; --mono:"JetBrains Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--serif);min-height:100vh;
+       background-image:radial-gradient(1000px 600px at 50% -10%, rgba(212,162,74,.10), transparent 60%);}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px clamp(18px,4vw,48px);border-bottom:1px solid rgba(212,162,74,.16)}
+  .brand{display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--ink)}
+  .logo{width:44px;height:44px}
+  .logo circle{fill:none;stroke:var(--gold);stroke-width:1.2;stroke-dasharray:132;stroke-dashoffset:132;animation:draw 2.2s ease-out forwards, spin 24s linear 2.2s infinite;transform-origin:24px 24px}
+  .logo polygon{fill:none;stroke:var(--gold2);stroke-width:1.5;stroke-linejoin:round;stroke-dasharray:120;stroke-dashoffset:120;animation:draw 2s .3s ease-out forwards}
+  .logo line{stroke:var(--gold2);stroke-width:2;stroke-dasharray:22;stroke-dashoffset:22;animation:draw 1s 1.5s ease-out forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .brand strong{font-family:var(--caps);font-weight:500;letter-spacing:.3em;font-size:15px;text-transform:uppercase;color:var(--gold2);display:block}
+  .brand small{font-style:italic;font-size:13px;color:var(--dim)}
+  .clock{font-family:var(--mono);font-size:13px;letter-spacing:.18em;color:var(--dim);text-align:right}
+  .clock b{color:var(--gold2);font-weight:400}
+  .clock span{display:block;font-size:10px;letter-spacing:.28em;text-transform:uppercase;opacity:.55;margin-top:3px}
+
+  main{max-width:1240px;margin:0 auto;padding:clamp(40px,7vh,80px) clamp(18px,4vw,48px) 90px}
+  .lead{max-width:62ch;margin-bottom:clamp(34px,5vh,54px)}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+  h1{font-family:var(--caps);font-weight:400;font-size:clamp(32px,4.6vw,60px);line-height:1.02;letter-spacing:.04em}
+  h1 em{font-family:var(--serif);font-style:italic;letter-spacing:0;color:var(--gold2)}
+  .lead p{margin-top:18px;font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:var(--dim);font-weight:300}
+  .lead p b{color:var(--ink);font-weight:500}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .card{position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;border:1px solid rgba(212,162,74,.2);
+        background:linear-gradient(180deg,rgba(22,24,31,.6),rgba(11,12,15,.7));overflow:hidden;
+        transition:transform .4s cubic-bezier(.2,.7,.2,1), border-color .4s, box-shadow .4s}
+  .card:hover{transform:translateY(-8px);border-color:rgba(243,210,138,.75);box-shadow:0 26px 60px rgba(0,0,0,.6), 0 0 40px rgba(212,162,74,.10)}
+  .thumb{height:190px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;border-bottom:1px solid rgba(212,162,74,.16)}
+  .thumb .num{position:absolute;top:14px;left:16px;font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:rgba(255,255,255,.65);z-index:2}
+  /* 1 – obszidián */
+  .t1{background:radial-gradient(circle at 60% 45%, #232838 0%, #0a0c12 62%)}
+  .t1 .bk{width:84px;height:118px;background:linear-gradient(145deg,#1a1e2a,#0a0c12);border:1px solid rgba(243,210,138,.65);box-shadow:0 0 34px rgba(212,162,74,.35), 12px 12px 0 -6px rgba(212,162,74,.18);transform:rotate(-9deg);position:relative}
+  .t1 .bk::before{content:"Q";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--caps);color:var(--gold2);font-size:34px}
+  /* 2 – aurora */
+  .t2{background:radial-gradient(700px 260px at 50% 110%, rgba(105,240,174,.35), transparent 60%),radial-gradient(500px 240px at 20% 10%, rgba(157,123,255,.4), transparent 65%),#040813}
+  .t2 .pl{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#7ff6e6,#0d5c58 55%,#05221f);box-shadow:0 0 24px rgba(57,230,207,.6);position:absolute;left:24%;top:36%}
+  .t2 .pl:nth-child(2){left:54%;top:22%;background:radial-gradient(circle at 32% 28%,#d3c1ff,#4a2c9c 55%,#150a33);box-shadow:0 0 24px rgba(157,123,255,.6);width:34px;height:34px}
+  .t2 .pl:nth-child(3){left:68%;top:60%;background:radial-gradient(circle at 32% 28%,#ffe9b8,#9a6a1e 55%,#2c1c06);box-shadow:0 0 24px rgba(243,210,138,.6);width:28px;height:28px}
+  .t2 .pl:nth-child(4){left:38%;top:68%;width:24px;height:24px;background:radial-gradient(circle at 32% 28%,#b8ffd2,#137a45 55%,#05241a)}
+  /* 3 – papír */
+  .t3{background:radial-gradient(circle at 50% 20%, #fbf4e4, #e6d8bb)}
+  .t3 .pg1,.t3 .pg2{width:78px;height:104px;background:linear-gradient(90deg,#e9dcc2,#f8f1df 22%);border:1px solid #cdbb95;box-shadow:0 10px 18px rgba(60,35,10,.25)}
+  .t3 .pg1{border-radius:5px 0 0 5px;transform:rotate(-2deg)}
+  .t3 .pg2{border-radius:0 5px 5px 0;background:linear-gradient(270deg,#e9dcc2,#f8f1df 22%);transform:rotate(2deg)}
+  .t3 .sl{position:absolute;width:34px;height:34px;border-radius:50%;background:#8c1d1d;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;box-shadow:0 4px 8px rgba(80,15,15,.4);display:flex;align-items:center;justify-content:center;font-family:var(--caps);color:#f3e2c8;font-size:15px}
+  /* 4 – térkép */
+  .t4{background:linear-gradient(rgba(130,170,240,.09) 1px, transparent 1px),linear-gradient(90deg, rgba(130,170,240,.09) 1px, transparent 1px),#050a16;background-size:26px 26px}
+  .t4 .ln{position:absolute;height:1px;background:linear-gradient(90deg,transparent,rgba(111,227,255,.8),transparent);width:60%}
+  .t4 .nd{width:16px;height:16px;border-radius:50%;background:#6fe3ff;box-shadow:0 0 18px #6fe3ff;position:absolute}
+  .t4 .nd:nth-of-type(2){left:26%;top:34%;background:#ffd58a;box-shadow:0 0 18px #ffd58a}
+  .t4 .nd:nth-of-type(3){left:64%;top:26%;background:#b69cff;box-shadow:0 0 18px #b69cff}
+  .t4 .nd:nth-of-type(4){left:48%;top:66%;background:#ffb86b;box-shadow:0 0 18px #ffb86b}
+  .t4 .nd:nth-of-type(5){left:28%;top:70%;background:#7dffc4;box-shadow:0 0 18px #7dffc4}
+  /* 5 – svájci */
+  .t5{background:#f1ede3;justify-content:flex-start;padding:0 20px;gap:8px;overflow:hidden}
+  .t5 .st{width:74px;height:118px;border-radius:4px;flex:none}
+  .t5 .st:nth-of-type(1){background:conic-gradient(from 210deg at 30% 70%, #111, #1f4fd8, #f1ede3, #111)}
+  .t5 .st:nth-of-type(2){background:repeating-linear-gradient(-45deg, #f2c230 0 9px, #111 9px 18px)}
+  .t5 .st:nth-of-type(3){background:radial-gradient(circle at 60% 35%, #fff 0 8%, #1f4fd8 9% 26%, #111 27% 46%, #e2391b 47% 100%)}
+  .t5 .st:nth-of-type(4){background:linear-gradient(160deg, #e2391b 0 45%, #111 45% 100%)}
+  .t5 .st:nth-of-type(5){background:repeating-radial-gradient(circle at 50% 130%, #111 0 6px, #f1ede3 6px 12px, #e2391b 12px 17px)}
+
+  .body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .body h2{font-family:var(--caps);font-weight:400;font-size:21px;letter-spacing:.09em;color:var(--gold2)}
+  .body h2 small{display:block;font-family:var(--serif);font-style:italic;font-size:14px;letter-spacing:0;color:var(--dim);margin-top:4px}
+  .body p{font-size:16px;line-height:1.5;color:var(--dim);font-weight:300;flex:1}
+  .body p b{color:var(--ink);font-weight:500}
+  .body .pal{display:flex;gap:6px}
+  .body .pal i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(255,255,255,.18)}
+  .body .go{display:flex;align-items:center;justify-content:space-between;margin-top:4px;padding-top:12px;border-top:1px solid rgba(212,162,74,.16);
+            font-family:var(--mono);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+  .body .go span:last-child{transition:transform .35s}
+  .card:hover .go span:last-child{transform:translateX(6px)}
+  footer{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px clamp(18px,4vw,48px) 36px;
+         border-top:1px solid rgba(212,162,74,.16);font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+  .ver{color:var(--gold)}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="21"/><polygon points="24,8 39.2,19.05 33.4,37.2 14.6,37.2 8.8,19.05"/><line x1="29.5" y1="29.5" x2="41" y2="41"/>
+    </svg>
+    <span><strong>Kvintesszencia</strong><small>öt könyv · öt világ</small></span>
+  </a>
+  <div class="clock" aria-label="Pontos idő"><b id="clock">00:00:00</b><span>designminták · 2026</span></div>
+</header>
+
+<main>
+  <div class="lead">
+    <p class="kicker">Kvintesszencia — 5 designminta</p>
+    <h1>Válassz egy <em>világot</em></h1>
+    <p>Ugyanaz az öt könyv öt különböző formában. Nyisd meg mindet, nézd a mozgást, a fényt, az interakciót — majd szólj: <b>melyik legyen az alap?</b> Lehet keverni is (pl. a 3-as papírja + a 4-es térképe).</p>
+  </div>
+
+  <div class="grid">
+    <a class="card" href="minta-1.html">
+      <div class="thumb t1"><span class="num">MINTA 01</span><div class="bk"></div></div>
+      <div class="body">
+        <h2>Obszidián Katedrális<small>sötét, arany, méltóságteljes</small></h2>
+        <p>Fekete obszidián és arany por a levegőben. A 3D könyv követi az egeret; a fejezetre kattintva a borító szövege változik. <b>Klasszikus, ünnepélyes.</b></p>
+        <div class="pal"><i style="background:#05060a"></i><i style="background:#d4a24a"></i><i style="background:#f3d28a"></i><i style="background:#efe6d2"></i></div>
+        <div class="go"><span>Megnyitás</span><span>→</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="minta-2.html">
+      <div class="thumb t2"><span class="num">MINTA 02</span><div class="pl"></div><div class="pl"></div><div class="pl"></div><div class="pl"></div></div>
+      <div class="body">
+        <h2>Kozmikus Aurora<small>fénylő, színes, játékos</small></h2>
+        <p>Sarki fény hullámzik a háttérben. A könyvek bolygóként keringenek a mag körül; föléjük víve az egeret megjelenik a kötet. <b>Látványos, modern.</b></p>
+        <div class="pal"><i style="background:#03060f"></i><i style="background:#39e6cf"></i><i style="background:#9d7bff"></i><i style="background:#f3d28a"></i></div>
+        <div class="go"><span>Megnyitás</span><span>→</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="minta-3.html">
+      <div class="thumb t3"><span class="num" style="color:#6b5334">MINTA 03</span><div class="pg1"></div><div class="pg2"></div><span class="sl">Q</span></div>
+      <div class="body">
+        <h2>Papír &amp; Arany<small>világos, régi könyv, meleg</small></h2>
+        <p>Nyitott könyv az asztalon. Kattints rá, és valódi lapozással fordul a lap — öt könyv, öt jegyzet. <b>Csendes, irodalmi, kézzel fogható.</b></p>
+        <div class="pal"><i style="background:#f2e9d5"></i><i style="background:#8c1d1d"></i><i style="background:#a9813a"></i><i style="background:#2b2015"></i></div>
+        <div class="go"><span>Megnyitás</span><span>→</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="minta-4.html">
+      <div class="thumb t4"><span class="num">MINTA 04</span>
+        <div class="ln" style="left:26%;top:44%;transform:rotate(14deg)"></div>
+        <div class="ln" style="left:44%;top:34%;transform:rotate(-24deg)"></div>
+        <div class="nd" style="left:24%;top:44%"></div><div class="nd"></div><div class="nd"></div><div class="nd"></div><div class="nd"></div>
+      </div>
+      <div class="body">
+        <h2>Tudástérkép<small>csillagkép, összefüggések</small></h2>
+        <p>A könyvek csillagok: élek kötik össze őket. A csillagra víve az egeret az adott kötet adatlapja jelenik meg. <b>Intellektuális, felfedezős.</b></p>
+        <div class="pal"><i style="background:#050a16"></i><i style="background:#6fe3ff"></i><i style="background:#ffd58a"></i><i style="background:#b69cff"></i></div>
+        <div class="go"><span>Megnyitás</span><span>→</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="minta-5.html">
+      <div class="thumb t5"><span class="num" style="color:#6f6a5e">MINTA 05</span><div class="st"></div><div class="st"></div><div class="st"></div><div class="st"></div><div class="st"></div></div>
+      <div class="body">
+        <h2>Svájci rács<small>letisztult, merész tipográfia</small></h2>
+        <p>Hatalmas betűk, erős kontraszt: a könyv fölé vive az egeret a sor feketére fordul, a címe elmozdul. Egérkövető kör, mozgó szalag. <b>Designmagazine-hangulat.</b></p>
+        <div class="pal"><i style="background:#f1ede3"></i><i style="background:#111111"></i><i style="background:#e2391b"></i><i style="background:#f2c230"></i></div>
+        <div class="go"><span>Megnyitás</span><span>→</span></div>
+      </div>
+    </a>
+  </div>
+</main>
+
+<footer>
+  <span>Kvintesszencia — 5 designminta</span>
+  <span>v0.1.0 · minta</span>
+</footer>
+<script>
+  const clock = document.getElementById('clock');
+  const tick = () => { const d = new Date(); clock.textContent = [d.getHours(),d.getMinutes(),d.getSeconds()].map(v=>String(v).padStart(2,'0')).join(':'); };
+  tick(); setInterval(tick, 250);
+</script>
+</body>
+</html>

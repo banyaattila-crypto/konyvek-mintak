@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kvintesszencia — 4. minta · Tudástérkép</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Space+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#050a16; --ink:#e9f1ff; --dim:#8fa3c4; --line:rgba(111,227,255,.5); --cyan:#6fe3ff; --gold:#ffd58a; --violet:#b69cff;
+    --serif:"Fraunces",Georgia,serif; --sans:"Space Grotesk",system-ui,sans-serif; --mono:"JetBrains Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);min-height:100vh;overflow-x:hidden;
+       background-image:radial-gradient(1000px 600px at 75% 40%, rgba(111,227,255,.07), transparent 60%),
+                        radial-gradient(900px 600px at 10% 100%, rgba(182,156,255,.07), transparent 60%);}
+  /* háttérrács */
+  .grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:linear-gradient(rgba(130,170,240,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(130,170,240,.055) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse at 60% 50%, #000 20%, transparent 78%);
+    -webkit-mask-image:radial-gradient(ellipse at 60% 50%, #000 20%, transparent 78%);}
+  .grid-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 60% 50%, transparent 55%, var(--bg) 98%)}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;
+         padding:22px clamp(18px,3.4vw,42px);pointer-events:none}
+  .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);pointer-events:auto}
+  .compass{width:46px;height:46px;flex:none}
+  .compass .ringC{fill:none;stroke:var(--cyan);stroke-width:1.1;opacity:.6;stroke-dasharray:142;stroke-dashoffset:142;animation:draw 2s ease-out forwards}
+  .compass .needle{transform-origin:23px 23px;animation:needle 7s ease-in-out infinite}
+  .compass .north{fill:var(--gold)}
+  .compass .south{fill:rgba(111,227,255,.55)}
+  .compass .tick{stroke:var(--cyan);stroke-width:1;opacity:.5}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes needle{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(24deg)}}
+  .brand-text strong{font-family:var(--serif);font-weight:700;letter-spacing:.06em;font-size:17px;display:block}
+  .brand-text small{font-family:var(--mono);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--dim)}
+  .clock{font-family:var(--mono);font-size:14px;letter-spacing:.18em;color:var(--dim);text-align:right}
+  .clock b{color:var(--cyan);font-weight:400}
+  .clock span{display:block;font-size:10px;letter-spacing:.28em;text-transform:uppercase;opacity:.55;margin-top:3px}
+
+  .hero{position:relative;z-index:5;min-height:100vh;display:grid;grid-template-columns:.86fr 1.14fr;align-items:center;gap:1vw;
+        padding:110px clamp(18px,4vw,60px) 80px;max-width:1440px;margin:0 auto}
+  .left{max-width:520px}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--cyan);margin-bottom:20px;opacity:0;animation:rise 1s .25s forwards}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(38px,4.9vw,74px);line-height:1.02;letter-spacing:-.01em;opacity:0;animation:rise 1.1s .4s forwards}
+  h1 em{font-style:italic;color:var(--gold)}
+  .sub{margin-top:20px;font-size:clamp(16px,1.35vw,19px);line-height:1.6;color:var(--dim);font-weight:300;max-width:44ch;opacity:0;animation:rise 1.1s .65s forwards}
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+  /* információs kártya */
+  .info{margin-top:34px;padding:24px 26px 22px;border:1px solid rgba(130,170,240,.2);border-radius:16px;
+        background:linear-gradient(160deg, rgba(14,26,48,.78), rgba(5,10,22,.86));backdrop-filter:blur(12px);
+        box-shadow:0 24px 60px rgba(0,0,0,.45);position:relative;overflow:hidden;min-height:236px;opacity:0;animation:rise 1s .85s forwards}
+  .info::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--cyan),var(--violet),var(--gold))}
+  .info .no{font-family:var(--mono);font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--cyan)}
+  .info h2{font-family:var(--serif);font-weight:600;font-size:clamp(24px,2.4vw,32px);margin:8px 0 2px;line-height:1.1}
+  .info .by{font-size:14px;color:var(--dim);font-style:italic}
+  .info blockquote{margin-top:14px;font-family:var(--serif);font-size:clamp(16px,1.4vw,19px);line-height:1.45;color:var(--ink);font-style:italic;border:0}
+  .info .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .info .tags span{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;padding:5px 10px;border:1px solid rgba(130,170,240,.28);border-radius:99px;color:var(--dim)}
+  .info .swap{transition:opacity .25s}
+  .info.fade .swap{opacity:0}
+
+  /* térkép */
+  .map{position:relative;display:flex;align-items:center;justify-content:center;min-height:420px}
+  .map svg{width:100%;height:auto;max-height:82vh;overflow:visible}
+  .star{fill:#dbe9ff;opacity:.5;animation:tw 3s ease-in-out infinite}
+  @keyframes tw{50%{opacity:.12}}
+  .edge{fill:none;stroke:rgba(130,180,255,.28);stroke-width:1.1;stroke-dasharray:3 9;stroke-linecap:round;
+        animation:flow 26s linear infinite;transition:stroke .4s, stroke-width .4s, opacity .4s}
+  @keyframes flow{to{stroke-dashoffset:-240}}
+  .edge.on{stroke:var(--cyan);stroke-width:2;opacity:1;filter:drop-shadow(0 0 6px rgba(111,227,255,.8));animation-duration:5s}
+  .node{cursor:pointer;outline:none}
+  .node .pulse{fill:none;stroke:var(--c);stroke-width:1;opacity:.0;transform-origin:center;transform-box:fill-box}
+  .node.on .pulse{animation:pulse 2.4s ease-out infinite}
+  .node .pulse2{animation-delay:1.2s}
+  @keyframes pulse{0%{transform:scale(.5);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+  .node .core{fill:#0a1428;stroke:var(--c);stroke-width:1.6;transition:r .35s, fill .35s, stroke-width .35s}
+  .node.on .core{fill:var(--c);stroke:#fff;stroke-width:2;filter:drop-shadow(0 0 14px var(--c))}
+  .node .num{font-family:var(--mono);font-size:9px;letter-spacing:.14em;fill:var(--ink);opacity:.85;pointer-events:none}
+  .node.on .num{fill:#04101f;opacity:1}
+  .node .label{font-family:var(--sans);font-size:13px;font-weight:500;fill:var(--ink);opacity:.85;transition:opacity .3s;pointer-events:none}
+  .node .sub2{font-family:var(--mono);font-size:8px;letter-spacing:.16em;fill:var(--dim);text-transform:uppercase;pointer-events:none}
+  .node:hover .label,.node:focus-visible .label{opacity:1}
+  .node .float{animation:float 7s ease-in-out infinite}
+  .node:nth-of-type(2n) .float{animation-delay:-2.5s}
+  .node:nth-of-type(3n) .float{animation-delay:-4.2s}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .map .glow{filter:blur(22px);opacity:.35}
+  .map-hint{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);white-space:nowrap;opacity:.75}
+
+  footer{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:26px clamp(18px,5vw,70px);
+         font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);border-top:1px solid rgba(130,170,240,.12)}
+  footer a{color:var(--dim);text-decoration:none;transition:.3s}
+  footer a:hover{color:var(--cyan)}
+  .ver{color:var(--cyan)}
+
+  @media(max-width:1000px){
+    .hero{grid-template-columns:1fr;padding-top:150px}
+    .map{order:-1}
+    .map svg{max-height:56vh}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .kicker,.sub,h1,.info{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header>
+  <a class="brand" href="index.html" title="Vissza a mintákhoz">
+    <svg class="compass" viewBox="0 0 46 46" aria-hidden="true">
+      <circle class="ringC" cx="23" cy="23" r="21"/>
+      <g class="needle">
+        <path class="north" d="M23 5l5 18-5 3-5-3z"/>
+        <path class="south" d="M23 41l-5-18 5-3 5 3z"/>
+      </g>
+      <circle cx="23" cy="23" r="2" fill="#e9f1ff"/>
+      <circle cx="23" cy="6" r="1.6" fill="none" stroke="#6fe3ff" stroke-width="1" class="tick"/>
+      <circle cx="23" cy="40" r="1.6" fill="none" stroke="#6fe3ff" stroke-width="1" class="tick"/>
+      <circle cx="6" cy="23" r="1.6" fill="none" stroke="#6fe3ff" stroke-width="1" class="tick"/>
+      <circle cx="40" cy="23" r="1.6" fill="none" stroke="#6fe3ff" stroke-width="1" class="tick"/>
+    </svg>
+    <span class="brand-text"><strong>Kvintesszencia</strong><small>tudás · térkép</small></span>
+  </a>
+  <div class="clock" aria-label="Pontos idő"><b id="clock">00:00:00</b><span>4. minta · tudástérkép</span></div>
+</header>
+
+<main class="hero">
+  <div class="left">
+    <p class="kicker">Öt csillag · egy égbolt</p>
+    <h1>A tudás <em>térképe</em></h1>
+    <p class="sub">A könyvek nem külön állnak: egy hálót alkotnak. Vidd az egeret egy csomópontra, és lásd, mi kapcsolja össze őket.</p>
+
+    <div class="info" id="info" aria-live="polite">
+      <div class="swap">
+        <p class="no" id="iNo">01 · ALGEBRA</p>
+        <h2 id="iTitle">A tér nyelve</h2>
+        <p class="by" id="iBy">Gilbert Strang</p>
+        <blockquote id="iQuote">A linearitás nem egyszerűsítés — a világ egyik legfontosabb szimmetriája.</blockquote>
+        <div class="tags" id="iTags"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="map">
+    <svg id="map" viewBox="0 0 800 600" role="img" aria-label="A tudás térképe: öt könyv csillagképként">
+      <defs>
+        <radialGradient id="gGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#6fe3ff" stop-opacity=".8"/><stop offset="100%" stop-color="#6fe3ff" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="gViolet" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#b69cff" stop-opacity=".8"/><stop offset="100%" stop-color="#b69cff" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="gGold" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffd58a" stop-opacity=".8"/><stop offset="100%" stop-color="#ffd58a" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g id="stars"></g>
+      <g id="edges"></g>
+      <g id="nodes"></g>
+    </svg>
+    <p class="map-hint">Vidd az egeret a csillagokra</p>
+  </div>
+</main>
+
+<footer>
+  <span>Kvintesszencia — interaktív könyvkiadó</span>
+  <span><a href="index.html">← vissza a mintákhoz</a></span>
+  <span class="ver">v0.1.0 · minta</span>
+</footer>
+
+<script>
+(() => {
+  /* óra */
+  const clock = document.getElementById('clock');
+  const tick = () => { const d = new Date(); clock.textContent = [d.getHours(),d.getMinutes(),d.getSeconds()].map(v=>String(v).padStart(2,'0')).join(':'); };
+  tick(); setInterval(tick, 250);
+
+  const books = [
+    { n:'01', cat:'ALGEBRA', t:'A tér nyelve', a:'Gilbert Strang',
+      q:'A linearitás nem egyszerűsítés — a világ egyik legfontosabb szimmetriája.',
+      tags:['Mátrixok','Sajátértékek','Lineáris leképezések'], c:'#6fe3ff', x:150, y:150 },
+    { n:'02', cat:'GEOMETRIA', t:'A görbület szépsége', a:'Manfredo do Carmo',
+      q:'A görbe hajlása és a felület görbülete: a forma, ahogy a természet rajzolja.',
+      tags:['Görbék','Felületek','Gauss-görbület'], c:'#ffd58a', x:410, y:86 },
+    { n:'03', cat:'KVANTUM', t:'A mikrokozmosz', a:'David J. Griffiths',
+      q:'A valóság mélyén nem bizonyosság van, hanem hullámfüggvény.',
+      tags:['Hullámfüggvény','Alagúteffektus','Spinek'], c:'#b69cff', x:664, y:214 },
+    { n:'04', cat:'HŐTAN', t:'A sokaság törvénye', a:'Daniel V. Schroeder',
+      q:'A hő nem más, mint a rengeteg részecske együttes viselkedése.',
+      tags:['Entrópia','Szabad energia','Fázisok'], c:'#ffb86b', x:540, y:470 },
+    { n:'05', cat:'KÁOSZ', t:'A káosz peremén', a:'Steven H. Strogatz',
+      q:'A kiszámíthatatlanság nem a tudatlanság jele — a rend sajátja.',
+      tags:['Bifurkációk','Attraktorok','Fraktálok'], c:'#7dffc4', x:210, y:436 },
+  ];
+  const edges = [[0,1],[1,2],[2,3],[3,4],[4,0],[1,3],[0,3]];
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (name, attrs = {}, parent) => {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+
+  /* csillagpor */
+  const starsG = document.getElementById('stars');
+  for (let i = 0; i < 90; i++) {
+    const c = el('circle', { cx:(Math.random()*800).toFixed(0), cy:(Math.random()*600).toFixed(0),
+      r:(Math.random()*1.2 + .3).toFixed(2), class:'star' }, starsG);
+    c.style.animationDelay = (-Math.random()*4).toFixed(2) + 's';
+    c.style.animationDuration = (2 + Math.random()*3).toFixed(1) + 's';
+  }
+
+  /* élek (ívelt vonalak) */
+  const edgesG = document.getElementById('edges');
+  edges.forEach(([a,b], k) => {
+    const A = books[a], B = books[b];
+    const mx = (A.x + B.x)/2 + (B.y - A.y)*0.12, my = (A.y + B.y)/2 - (B.x - A.x)*0.12;
+    const p = el('path', { d:`M${A.x} ${A.y} Q${mx.toFixed(1)} ${my.toFixed(1)} ${B.x} ${B.y}`, class:'edge', 'data-a':a, 'data-b':b }, edgesG);
+    p.style.animationDelay = (-k*3) + 's';
+  });
+
+  /* csomópontok */
+  const nodesG = document.getElementById('nodes');
+  books.forEach((b, i) => {
+    const g = el('g', { class:'node', 'data-i':i, tabindex:'0', role:'button',
+      'aria-label':`${b.n} ${b.t} — ${b.a}` }, nodesG);
+    g.style.setProperty('--c', b.c);
+    const fl = el('g', { class:'float' }, g);
+    el('circle', { cx:b.x, cy:b.y, r:46, fill:'url(#gGlow)', class:'glow' }, fl).style.opacity = '.25';
+    const pulse = el('circle', { cx:b.x, cy:b.y, r:13, class:'pulse' }, fl);
+    const pulse2 = el('circle', { cx:b.x, cy:b.y, r:13, class:'pulse pulse2' }, fl);
+    el('circle', { cx:b.x, cy:b.y, r:11, class:'core' }, fl);
+    el('text', { x:b.x, y:b.y+3, 'text-anchor':'middle', class:'num' }, fl).textContent = b.n;
+    const below = b.y < 300;
+    el('text', { x:b.x, y:b.y + (below ? 34 : -18), 'text-anchor':'middle', class:'label' }, fl).textContent = b.t;
+    el('text', { x:b.x, y:b.y + (below ? 48 : -32), 'text-anchor':'middle', class:'sub2' }, fl).textContent = b.cat;
+
+    const activate = () => select(i);
+    g.addEventListener('mouseenter', activate);
+    g.addEventListener('click', activate);
+    g.addEventListener('focus', activate);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); } });
+  });
+
+  /* kiválasztás */
+  const info = document.getElementById('info');
+  let cur = -1;
+  function select(i) {
+    if (i === cur) return;
+    cur = i;
+    const b = books[i];
+    document.querySelectorAll('.node').forEach((n, k) => n.classList.toggle('on', k === i));
+    document.querySelectorAll('.edge').forEach(p => {
+      const a = +p.dataset.a, c = +p.dataset.b;
+      p.classList.toggle('on', a === i || c === i);
+    });
+    info.classList.add('fade');
+    setTimeout(() => {
+      document.getElementById('iNo').textContent = `${b.n} · ${b.cat}`;
+      document.getElementById('iTitle').textContent = b.t;
+      document.getElementById('iBy').textContent = b.a;
+      document.getElementById('iQuote').textContent = b.q;
+      document.getElementById('iTags').innerHTML = b.tags.map(t => `<span>${t}</span>`).join('');
+      info.style.setProperty('--accent', b.c);
+      info.classList.remove('fade');
+    }, 220);
+  }
+  /* kezdeti kiválasztás */
+  requestAnimationFrame(() => {
+    const first = document.querySelector('.node');
+    if (first) select(0);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kvintesszencia — 2. minta · Kozmikus Aurora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#03060f; --ink:#eaf2ff; --dim:#93a6c4; --teal:#39e6cf; --green:#69f0ae; --violet:#9d7bff; --gold:#f3d28a;
+    --sans:"Manrope",system-ui,sans-serif; --disp:"Syne",sans-serif; --mono:"JetBrains Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);min-height:100vh;overflow-x:hidden}
+  canvas#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.35;
+         background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");mix-blend-mode:overlay}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+         padding:22px clamp(18px,3.4vw,42px);pointer-events:none}
+  .brand{display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--ink);pointer-events:auto}
+  .logo{width:44px;height:44px;flex:none}
+  .logo .orb{fill:none;stroke:url(#lg);stroke-width:1.5;stroke-dasharray:6 5;transform-origin:24px 24px;animation:spin 18s linear infinite}
+  .logo .wave{fill:none;stroke:var(--teal);stroke-width:1.8;stroke-linecap:round;stroke-dasharray:90;stroke-dashoffset:90;animation:draw 2.4s ease-out forwards, breathe 4s 2.4s ease-in-out infinite}
+  .logo .star{fill:var(--gold);animation:twinkle 2.4s ease-in-out infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes breathe{0%,100%{opacity:.65}50%{opacity:1}}
+  @keyframes twinkle{0%,100%{opacity:.4;transform:scale(.85);transform-origin:35px 13px}50%{opacity:1;transform:scale(1.15);transform-origin:35px 13px}}
+  .brand-text strong{font-family:var(--disp);font-weight:700;letter-spacing:.22em;font-size:14px;text-transform:uppercase;display:block}
+  .brand-text small{font-size:12px;color:var(--dim);letter-spacing:.12em}
+  .clock{font-family:var(--mono);font-size:14px;letter-spacing:.18em;color:var(--dim);text-align:right}
+  .clock b{color:var(--teal);font-weight:400}
+  .clock span{display:block;font-size:10px;letter-spacing:.3em;text-transform:uppercase;opacity:.55;margin-top:3px}
+
+  .hero{position:relative;z-index:5;min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;
+        padding:120px clamp(18px,5vw,70px) 80px;gap:2vw}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--teal);margin-bottom:24px;opacity:0;animation:rise 1s .25s forwards}
+  h1{font-family:var(--disp);font-weight:800;font-size:clamp(40px,6.2vw,90px);line-height:.95;letter-spacing:-.01em;text-transform:uppercase;
+     background:linear-gradient(100deg,#eaf2ff 0%,var(--teal) 22%,var(--green) 42%,var(--violet) 64%,var(--gold) 82%,#eaf2ff 100%);
+     background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+     animation:shimmer 9s linear infinite, rise 1.1s .4s both}
+  @keyframes shimmer{to{background-position:-260% 0}}
+  @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+  .sub{margin-top:24px;font-size:clamp(17px,1.5vw,21px);line-height:1.6;color:var(--dim);font-weight:300;max-width:48ch;opacity:0;animation:rise 1.1s .65s forwards}
+  .sub em{color:var(--ink);font-style:normal;font-weight:500}
+  .cta{display:inline-flex;align-items:center;gap:12px;margin-top:38px;padding:15px 28px;border-radius:999px;border:1px solid rgba(57,230,207,.5);
+       background:linear-gradient(100deg,rgba(57,230,207,.14),rgba(157,123,255,.14));color:var(--ink);text-decoration:none;
+       font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;transition:.35s;opacity:0;animation:rise 1s .85s forwards}
+  .cta:hover{background:linear-gradient(100deg,rgba(57,230,207,.28),rgba(157,123,255,.28));box-shadow:0 0 40px rgba(57,230,207,.25);transform:translateY(-2px)}
+  .cta i{width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal);animation:blink 1.6s infinite}
+  @keyframes blink{50%{opacity:.25}}
+
+  /* bolygórendszer */
+  .system{position:relative;height:min(70vh,640px);min-height:420px;display:flex;align-items:center;justify-content:center;perspective:1200px}
+  .core{position:relative;width:150px;height:150px;border-radius:50%;
+        background:radial-gradient(circle at 35% 30%,#16243c,#050912 62%);
+        box-shadow:0 0 0 1px rgba(57,230,207,.25), 0 0 70px rgba(57,230,207,.35), inset 0 0 40px rgba(0,0,0,.9);
+        display:flex;align-items:center;justify-content:center;animation:coreFloat 9s ease-in-out infinite alternate}
+  .core::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(57,230,207,.35);animation:spin 22s linear infinite}
+  .core::after{content:"";position:absolute;inset:-34px;border-radius:50%;border:1px dashed rgba(157,123,255,.28);animation:spin 40s linear infinite reverse}
+  .core span{font-family:var(--disp);font-weight:800;font-size:13px;letter-spacing:.35em;color:var(--teal);text-transform:uppercase;text-shadow:0 0 18px rgba(57,230,207,.8)}
+  @keyframes coreFloat{to{transform:translateY(-10px)}}
+  .orbit{position:absolute;border-radius:50%;border:1px solid rgba(147,166,196,.12);pointer-events:none}
+  .orbit.o1{width:300px;height:300px;animation:spin 46s linear infinite}
+  .orbit.o2{width:460px;height:460px;animation:spin 70s linear infinite reverse}
+  .orbit.o3{width:620px;height:620px;animation:spin 100s linear infinite}
+  .planets{position:absolute;inset:0;pointer-events:none}
+  .planet{position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;pointer-events:auto;cursor:pointer;
+          display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:inherit;color:var(--ink);
+          border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);transform:translate(var(--x),var(--y));
+          transition:transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s, border-color .4s;animation:bob 6s ease-in-out infinite}
+  .planet:hover,.planet:focus-visible{transform:translate(var(--x),var(--y)) scale(1.28);border-color:rgba(255,255,255,.7);box-shadow:0 0 46px var(--glow), inset 0 0 24px rgba(255,255,255,.08);z-index:9}
+  .planet b{font-family:var(--mono);font-size:9px;letter-spacing:.2em;opacity:.85}
+  .planet .pn{font-family:var(--disp);font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.08em;line-height:1.15;margin-top:3px;max-width:64px}
+  .planet.p1{--x:170px;--y:-60px;--glow:rgba(57,230,207,.75);background:radial-gradient(circle at 32% 28%,#7ff6e6,#0d5c58 55%,#05221f);animation-delay:-1s}
+  .planet.p2{--x:-210px;--y:-90px;--glow:rgba(105,240,174,.75);background:radial-gradient(circle at 32% 28%,#b8ffd2,#137a45 55%,#05241a);animation-delay:-3s}
+  .planet.p3{--x:60px;--y:180px;--glow:rgba(157,123,255,.8);background:radial-gradient(circle at 32% 28%,#d3c1ff,#4a2c9c 55%,#150a33);animation-delay:-2s}
+  .planet.p4{--x:-130px;--y:140px;--glow:rgba(243,210,138,.8);background:radial-gradient(circle at 32% 28%,#ffe9b8,#9a6a1e 55%,#2c1c06);animation-delay:-4.2s}
+  .planet.p5{--x:200px;--y:110px;--glow:rgba(90,160,255,.8);background:radial-gradient(circle at 32% 28%,#a9d0ff,#1c4a9c 55%,#07142e);animation-delay:-5s}
+  @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -8px}}
+  .tooltip{position:absolute;left:50%;top:calc(50% + 250px);transform:translateX(-50%);min-width:270px;max-width:330px;text-align:center;
+           padding:16px 20px;border-radius:16px;border:1px solid rgba(147,166,196,.22);background:rgba(6,12,24,.72);backdrop-filter:blur(14px);
+           opacity:0;transition:opacity .35s, transform .35s;pointer-events:none}
+  .tooltip.on{opacity:1;transform:translateX(-50%) translateY(-6px)}
+  .tooltip small{font-family:var(--mono);font-size:9px;letter-spacing:.32em;color:var(--teal);text-transform:uppercase}
+  .tooltip h3{font-family:var(--disp);font-size:21px;margin:6px 0 2px}
+  .tooltip p{font-size:13px;color:var(--dim)}
+  .hint{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim);white-space:nowrap;opacity:.7}
+
+  /* lent: öt világ */
+  .worlds{position:relative;z-index:5;padding:40px clamp(18px,5vw,70px) 110px;max-width:1280px;margin:0 auto}
+  .worlds-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:34px;flex-wrap:wrap}
+  .worlds h2{font-family:var(--disp);font-weight:700;font-size:clamp(24px,3vw,40px);letter-spacing:.02em;text-transform:uppercase}
+  .worlds h2 em{font-style:normal;color:var(--teal)}
+  .worlds p{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+  .row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  .world{position:relative;padding:24px 20px 26px;border-radius:18px;border:1px solid rgba(147,166,196,.16);
+          background:linear-gradient(180deg,rgba(13,23,42,.65),rgba(4,8,16,.75));overflow:hidden;
+          transition:transform .45s cubic-bezier(.2,.8,.2,1), border-color .45s, box-shadow .45s}
+  .world:hover{transform:translateY(-10px);border-color:var(--c);box-shadow:0 26px 70px rgba(0,0,0,.6), 0 0 50px var(--c2)}
+  .world::before{content:"";position:absolute;inset:0;background:radial-gradient(240px 160px at 50% -20%,var(--c2),transparent 70%);opacity:.75}
+  .world .no{position:relative;font-family:var(--mono);font-size:10px;letter-spacing:.28em;color:var(--c)}
+  .world h3{position:relative;font-family:var(--disp);font-weight:700;font-size:19px;margin:12px 0 4px;line-height:1.2}
+  .world .by{position:relative;font-size:13px;color:var(--dim);font-style:italic}
+  .world p{position:relative;font-family:var(--sans);font-size:14px;line-height:1.55;color:var(--dim);margin-top:14px;letter-spacing:0;text-transform:none}
+  .world .bar{position:relative;height:3px;border-radius:3px;margin-top:18px;background:linear-gradient(90deg,var(--c),transparent)}
+  .w1{--c:var(--teal);--c2:rgba(57,230,207,.16)}
+  .w2{--c:var(--green);--c2:rgba(105,240,174,.14)}
+  .w3{--c:var(--violet);--c2:rgba(157,123,255,.16)}
+  .w4{--c:var(--gold);--c2:rgba(243,210,138,.14)}
+  .w5{--c:#5aa0ff;--c2:rgba(90,160,255,.16)}
+
+  footer{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:26px clamp(18px,5vw,70px);
+         font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);border-top:1px solid rgba(147,166,196,.14)}
+  footer a{color:var(--dim);text-decoration:none;transition:.3s}
+  footer a:hover{color:var(--teal)}
+  .ver{color:var(--teal)}
+
+  @media(max-width:1000px){
+    .hero{grid-template-columns:1fr;padding-top:150px}
+    .system{height:520px;min-height:0;transform:scale(.82);margin:-40px 0}
+    .row{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:560px){
+    .row{grid-template-columns:1fr}
+    .system{transform:scale(.62);margin:-90px 0}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .kicker,.sub,.cta,h1{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<header>
+  <a class="brand" href="index.html" title="Vissza a mintákhoz">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#39e6cf"/><stop offset="1" stop-color="#9d7bff"/></linearGradient></defs>
+      <circle class="orb" cx="24" cy="24" r="20"/>
+      <path class="wave" d="M7 29c6-12 11 8 17-2s11 4 17-7"/>
+      <circle class="star" cx="35" cy="13" r="2.4"/>
+    </svg>
+    <span class="brand-text"><strong>Kvintesszencia</strong><small>öt könyv · öt világ</small></span>
+  </a>
+  <div class="clock" aria-label="Pontos idő"><b id="clock">00:00:00</b><span>2. minta · kozmikus aurora</span></div>
+</header>
+
+<main class="hero">
+  <div>
+    <p class="kicker">Kozmikus könyvtár · 2026</p>
+    <h1>Öt világ<br>egy fényben</h1>
+    <p class="sub">A kozmosz öt rétege: a tér <em>nyelve</em>, a forma <em>görbülete</em>, a részecske <em>hulláma</em>, a sokaság <em>törvénye</em> és a rend <em>káosza</em>.</p>
+    <a class="cta" href="#worlds"><i></i>Lépj a világokba</a>
+  </div>
+
+  <div class="system" id="system">
+    <div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div>
+    <div class="core"><span>Q</span></div>
+    <div class="planets">
+      <button class="planet p1" data-k="0"><b>01</b><span class="pn">Tér</span></button>
+      <button class="planet p2" data-k="1"><b>02</b><span class="pn">Forma</span></button>
+      <button class="planet p3" data-k="2"><b>03</b><span class="pn">Kvantum</span></button>
+      <button class="planet p4" data-k="3"><b>04</b><span class="pn">Hő</span></button>
+      <button class="planet p5" data-k="4"><b>05</b><span class="pn">Káosz</span></button>
+    </div>
+    <div class="tooltip" id="tip" aria-live="polite"><small id="tipNo">01 · ALGEBRA</small><h3 id="tipTitle">A tér nyelve</h3><p id="tipAuthor">Gilbert Strang</p></div>
+    <p class="hint">Vidd az egeret egy bolygóra</p>
+  </div>
+</main>
+
+<section class="worlds" id="worlds">
+  <div class="worlds-head">
+    <h2>Az öt <em>kötet</em></h2>
+    <p>Kattints a bolygókra is</p>
+  </div>
+  <div class="row">
+    <article class="world w1"><span class="no">01 · ALGEBRA</span><h3>A tér nyelve</h3><span class="by">Gilbert Strang</span><p>Mátrixok, sajátértékek, lineáris leképezések — a világ titkos nyelve.</p><div class="bar"></div></article>
+    <article class="world w2"><span class="no">02 · GEOMETRIA</span><h3>A görbület szépsége</h3><span class="by">Manfredo do Carmo</span><p>Görbék és felületek: a forma, ahogy a természet rajzolja.</p><div class="bar"></div></article>
+    <article class="world w3"><span class="no">03 · KVANTUM</span><h3>A mikrokozmosz</h3><span class="by">David J. Griffiths</span><p>Hullámfüggvény és bizonytalanság — a valóság mélyrétege.</p><div class="bar"></div></article>
+    <article class="world w4"><span class="no">04 · HŐTAN</span><h3>A sokaság törvénye</h3><span class="by">Daniel V. Schroeder</span><p>Entrópia, hő, szabad energia: a rengetegből lett rend.</p><div class="bar"></div></article>
+    <article class="world w5"><span class="no">05 · KÁOSZ</span><h3>A káosz peremén</h3><span class="by">Steven H. Strogatz</span><p>Nemlineáris dinamika: hol a rend, hol a kiszámíthatatlanság.</p><div class="bar"></div></article>
+  </div>
+</section>
+
+<footer>
+  <span>Kvintesszencia — interaktív könyvkiadó</span>
+  <span><a href="index.html">← vissza a mintákhoz</a></span>
+  <span class="ver">v0.1.0 · minta</span>
+</footer>
+
+<script>
+(() => {
+  /* óra */
+  const clock = document.getElementById('clock');
+  const tick = () => { const d = new Date(); clock.textContent = [d.getHours(),d.getMinutes(),d.getSeconds()].map(v=>String(v).padStart(2,'0')).join(':'); };
+  tick(); setInterval(tick, 250);
+
+  /* égbolt + aurora */
+  const cv = document.getElementById('sky'), ctx = cv.getContext('2d');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W, H, dpr, stars = [];
+  const resize = () => {
+    dpr = Math.min(2, devicePixelRatio || 1);
+    W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr;
+    cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
+    const n = Math.round(innerWidth * innerHeight / 7000);
+    stars = Array.from({length:Math.min(n, 240)}, () => ({
+      x: Math.random()*W, y: Math.random()*H*0.85, r: (0.3 + Math.random()*1.3)*dpr,
+      p: Math.random()*6.28, s: 0.4 + Math.random()*1.8, o: 0.25 + Math.random()*0.65
+    }));
+  };
+  resize(); addEventListener('resize', resize);
+
+  const ribbons = [
+    {c1:'rgba(57,230,207,.55)', c2:'rgba(57,230,207,0)',   base:.30, amp:.10, f:.0021, sp:.11, h:.26, bl:30},
+    {c1:'rgba(105,240,174,.42)',c2:'rgba(105,240,174,0)',  base:.42, amp:.08, f:.0016, sp:-.09, h:.22, bl:34},
+    {c1:'rgba(157,123,255,.36)',c2:'rgba(157,123,255,0)',  base:.22, amp:.09, f:.0026, sp:.07, h:.24, bl:38},
+    {c1:'rgba(243,210,138,.22)',c2:'rgba(243,210,138,0)',  base:.55, amp:.06, f:.0013, sp:-.06, h:.18, bl:40},
+  ];
+  let t = 0;
+  const draw = () => {
+    ctx.clearRect(0,0,W,H);
+    /* csillagok */
+    for (const s of stars) {
+      const tw = 0.5 + 0.5*Math.sin(t*s.s + s.p);
+      ctx.fillStyle = `rgba(220,235,255,${(s.o*tw).toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
+    }
+    /* aurora szalagok */
+    ctx.globalCompositeOperation = 'lighter';
+    for (const r of ribbons) {
+      const y0 = H * r.base + Math.sin(t * r.sp) * H * 0.05;
+      const top = [], bot = [];
+      const step = Math.max(8, W/90);
+      for (let x = -step; x <= W + step; x += step) {
+        const nx = x / W;
+        const y = y0 + Math.sin(nx*6.283*1.3 + t*(r.sp*2.1)) * H*r.amp
+                    + Math.sin(nx*6.283*2.9 - t*(r.sp*1.4)) * H*r.amp*0.45
+                    + Math.sin(nx*6.283*.7 + t*(r.sp*.6)) * H*r.amp*0.7;
+        top.push([x, y]);
+        bot.push([x, y + H*r.h*(0.55 + 0.45*Math.sin(nx*9 + t*r.sp*1.7))]);
+      }
+      ctx.save();
+      ctx.filter = `blur(${r.bl}px)`;
+      const grad = ctx.createLinearGradient(0, y0 - H*r.amp, 0, y0 + H*r.h);
+      grad.addColorStop(0, r.c1); grad.addColorStop(1, r.c2);
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(top[0][0], top[0][1]);
+      for (let i=1;i<top.length;i++) ctx.lineTo(top[i][0], top[i][1]);
+      for (let i=bot.length-1;i>=0;i--) ctx.lineTo(bot[i][0], bot[i][1]);
+      ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    if (!reduced) t += 0.016;
+    requestAnimationFrame(draw);
+  };
+  draw();
+
+  /* bolygók */
+  const books = [
+    ['01 · ALGEBRA','A tér nyelve','Gilbert Strang — Introduction to Linear Algebra'],
+    ['02 · GEOMETRIA','A görbület szépsége','Manfredo do Carmo — Differential Geometry of Curves and Surfaces'],
+    ['03 · KVANTUM','A mikrokozmosz','David J. Griffiths — Introduction to Quantum Mechanics'],
+    ['04 · HŐTAN','A sokaság törvénye','Daniel V. Schroeder — An Introduction to Thermal Physics'],
+    ['05 · KÁOSZ','A káosz peremén','Steven H. Strogatz — Nonlinear Dynamics and Chaos'],
+  ];
+  const tip = document.getElementById('tip');
+  const show = i => {
+    const b = books[i];
+    document.getElementById('tipNo').textContent = b[0];
+    document.getElementById('tipTitle').textContent = b[1];
+    document.getElementById('tipAuthor').textContent = b[2];
+    tip.classList.add('on');
+  };
+  document.querySelectorAll('.planet').forEach(p => {
+    const i = +p.dataset.k;
+    p.addEventListener('mouseenter', () => show(i));
+    p.addEventListener('focus', () => show(i));
+    p.addEventListener('click', () => show(i));
+    p.addEventListener('mouseleave', () => tip.classList.remove('on'));
+    p.addEventListener('blur', () => tip.classList.remove('on'));
+  });
+
+  /* parallax */
+  if (!reduced) {
+    const sys = document.getElementById('system');
+    addEventListener('pointermove', e => {
+      const nx = (e.clientX/innerWidth - .5), ny = (e.clientY/innerHeight - .5);
+      sys.style.transform = `translate(${(-nx*14).toFixed(1)}px, ${(-ny*10).toFixed(1)}px)`;
+    });
+  }
+})();
+</script>
+</body>
+</html>
